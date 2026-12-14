@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trim — Amber Soundwaves</title>
+<meta name="description" content="Trim: a VST3 utility gain plug-in with 0.001 dB resolution and click-free polarity invert.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://amber-soundwaves.github.io/trim/">
+<link rel="alternate" hreflang="it" href="https://amber-soundwaves.github.io/it/trim/">
+<link rel="alternate" hreflang="x-default" href="https://amber-soundwaves.github.io/trim/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/favicon.svg" alt="">Amber Soundwaves</a>
+  <nav><a href="../#plugins">Plug-ins</a><a href="../#about">About</a><a href="https://github.com/amber-soundwaves">GitHub</a><a class="lang" href="../it/trim/" hreflang="it" lang="it" title="Italiano">IT</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero plain" style="border-top:0;padding-bottom:24px">
+  <div class="eyebrow">VST3 plug-in &middot; Pilot</div>
+  <h1>Trim</h1>
+  <p class="lead">A utility gain plug-in for Cubase on Windows and macOS. One gain control in dB with 0.001&nbsp;dB resolution, and a polarity invert switch.</p>
+</section>
+
+<div class="prose">
+<div class="note">Trim is a pilot project. Every commit on <code>main</code> is built automatically, and the latest build is published as a single rolling <strong>nightly</strong> pre-release.</div>
+
+<h2 id="download">Download</h2>
+<div class="dl">
+  <a href="https://github.com/amber-soundwaves/trim-vst/releases/download/nightly/Trim-Windows.zip"><strong>Windows</strong><small>x64 &middot; Trim-Windows.zip</small></a>
+  <a href="https://github.com/amber-soundwaves/trim-vst/releases/download/nightly/Trim-macOS.zip"><strong>macOS</strong><small>Apple Silicon + Intel &middot; Trim-macOS.zip</small></a>
+</div>
+
+<h2>Quick install</h2>
+<p>Close Cubase first.</p>
+<p><strong>Windows</strong> (PowerShell; a UAC prompt will appear):</p>
+<div class="codeblock"><pre><code>irm https://raw.githubusercontent.com/amber-soundwaves/trim-vst/main/scripts/install-windows.ps1 | iex</code></pre><button class="copy">Copy</button></div>
+<p><strong>macOS</strong> (Terminal):</p>
+<div class="codeblock"><pre><code>curl -sSL https://raw.githubusercontent.com/amber-soundwaves/trim-vst/main/scripts/install-macos.sh | bash</code></pre><button class="copy">Copy</button></div>
+<p>Manual installation and troubleshooting: <a href="https://github.com/amber-soundwaves/trim-vst/blob/main/docs/installation.md">installation guide</a>. The plug-in window shows the version and the commit of the build, so you can check which build Cubase has loaded.</p>
+
+<h2>Features</h2>
+<ul>
+  <li><strong>Gain in dB</strong> with 0.001&nbsp;dB resolution, shown with three decimals. Type a value directly (e.g. <code>-3.125</code>).</li>
+  <li><strong>Knob or fader</strong> view, selectable in the plug-in window.</li>
+  <li><strong>Configurable range</strong> of &plusmn;1 to &plusmn;48&nbsp;dB (default &plusmn;24&nbsp;dB).</li>
+  <li><strong>Polarity invert</strong> that switches each channel at its next zero crossing: no volume dip, no click. A 5&nbsp;ms ramp is used as fallback for DC and very low frequencies.</li>
+  <li><strong>Gain smoothing</strong> over 20&nbsp;ms, linear in dB, so automation does not produce zipper noise.</li>
+  <li><strong>Resizable window</strong> (75&ndash;300&nbsp;%), with uniform scaling of all controls.</li>
+  <li>No latency, no tail. Mono and stereo, any sample rate and buffer size.</li>
+  <li>All settings are saved and restored with the Cubase project.</li>
+</ul>
+<p>Mouse: drag to change, <strong>Shift + drag</strong> for fine adjustment, mouse wheel, <strong>double click</strong> to reset to 0&nbsp;dB.</p>
+
+<h2>Parameters</h2>
+<table>
+  <tr><th>Name</th><th>Range</th><th>Default</th><th>Automatable</th></tr>
+  <tr><td>Gain</td><td>&minus;48 &hellip; +48 dB (limited by Range)</td><td>0.000 dB</td><td>yes</td></tr>
+  <tr><td>Phase Invert</td><td>off / on</td><td>off</td><td>yes</td></tr>
+  <tr><td>View</td><td>Knob, Fader</td><td>Knob</td><td>no</td></tr>
+  <tr><td>Range</td><td>&plusmn;1 &hellip; &plusmn;48 dB</td><td>&plusmn;24 dB</td><td>no</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px">A VST3 parameter cannot change its range after loading, so automation lanes always show &plusmn;48&nbsp;dB; the Range setting limits the control and the processing.</p>
+
+<h2>Technology</h2>
+<ul>
+  <li>C++20, <a href="https://juce.com">JUCE</a>, CMake; VST3 format.</li>
+  <li>Builds on GitHub Actions for Windows and macOS, validated with <a href="https://github.com/Tracktion/pluginval">pluginval</a> (strictness 5).</li>
+</ul>
+
+<h2>Licence</h2>
+<p>Copyright &copy; 2026 Amber Soundwaves. Released under the <a href="https://github.com/amber-soundwaves/trim-vst/blob/main/LICENSE">GNU Affero General Public License v3.0</a>. JUCE is used under the AGPLv3.</p>
+
+<p class="btns" style="margin:40px 0 72px"><a class="btn primary" href="https://github.com/amber-soundwaves/trim-vst">Source on GitHub</a><a class="btn" href="https://github.com/amber-soundwaves/trim-vst/blob/main/CHANGELOG.md">Changelog</a></p>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)});
+}));
+</script>
+<footer><div class="wrap">
+  <span>&copy; 2026 Amber Soundwaves</span>
+  <span>VST is a registered trademark of Steinberg Media Technologies GmbH. &middot; <a href="https://github.com/amber-soundwaves">github.com/amber-soundwaves</a></span>
+</div></footer>
+</body></html>

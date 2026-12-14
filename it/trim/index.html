@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trim — Amber Soundwaves</title>
+<meta name="description" content="Trim: plug-in VST3 di guadagno con risoluzione di 0,001 dB e inversione di polarità senza click.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://amber-soundwaves.github.io/trim/">
+<link rel="alternate" hreflang="it" href="https://amber-soundwaves.github.io/it/trim/">
+<link rel="alternate" hreflang="x-default" href="https://amber-soundwaves.github.io/trim/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../../assets/favicon.svg" alt="">Amber Soundwaves</a>
+  <nav><a href="../#plugins">Plug-in</a><a href="../#about">Chi siamo</a><a href="https://github.com/amber-soundwaves">GitHub</a><a class="lang" href="../../trim/" hreflang="en" lang="en" title="English">EN</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero plain" style="border-top:0;padding-bottom:24px">
+  <div class="eyebrow">Plug-in VST3 &middot; Pilota</div>
+  <h1>Trim</h1>
+  <p class="lead">Un plug-in di guadagno per Cubase su Windows e macOS. Un solo controllo in dB con risoluzione di 0,001&nbsp;dB e un interruttore di inversione di polarità.</p>
+</section>
+
+<div class="prose">
+<div class="note">Trim è un progetto pilota. Ogni commit su <code>main</code> viene compilato automaticamente e l’ultima build è pubblicata in un’unica pre-release <strong>nightly</strong>, aggiornata a ogni commit.</div>
+
+<h2 id="download">Download</h2>
+<div class="dl">
+  <a href="https://github.com/amber-soundwaves/trim-vst/releases/download/nightly/Trim-Windows.zip"><strong>Windows</strong><small>x64 &middot; Trim-Windows.zip</small></a>
+  <a href="https://github.com/amber-soundwaves/trim-vst/releases/download/nightly/Trim-macOS.zip"><strong>macOS</strong><small>Apple Silicon + Intel &middot; Trim-macOS.zip</small></a>
+</div>
+
+<h2>Installazione rapida</h2>
+<p>Chiudere prima Cubase.</p>
+<p><strong>Windows</strong> (PowerShell; comparirà una richiesta UAC):</p>
+<div class="codeblock"><pre><code>irm https://raw.githubusercontent.com/amber-soundwaves/trim-vst/main/scripts/install-windows.ps1 | iex</code></pre><button class="copy">Copia</button></div>
+<p><strong>macOS</strong> (Terminal):</p>
+<div class="codeblock"><pre><code>curl -sSL https://raw.githubusercontent.com/amber-soundwaves/trim-vst/main/scripts/install-macos.sh | bash</code></pre><button class="copy">Copia</button></div>
+<p>Installazione manuale e risoluzione dei problemi: <a href="https://github.com/amber-soundwaves/trim-vst/blob/main/docs/installation.md">guida all’installazione</a> (in inglese). La finestra del plug-in mostra la versione e il commit della build, così si può verificare quale build ha caricato Cubase.</p>
+
+<h2>Funzionalità</h2>
+<ul>
+  <li><strong>Guadagno in dB</strong> con risoluzione di 0,001&nbsp;dB, mostrato con tre decimali. Il valore si può digitare direttamente (es. <code>-3.125</code>).</li>
+  <li>Visualizzazione a <strong>manopola o fader</strong>, selezionabile nella finestra del plug-in.</li>
+  <li><strong>Escursione configurabile</strong> da &plusmn;1 a &plusmn;48&nbsp;dB (predefinita &plusmn;24&nbsp;dB).</li>
+  <li><strong>Inversione di polarità</strong> che commuta ogni canale al successivo passaggio per lo zero: nessun calo di volume, nessun click. Per la componente continua e le frequenze molto basse si usa, in alternativa, una rampa di 5&nbsp;ms.</li>
+  <li><strong>Smoothing del guadagno</strong> su 20&nbsp;ms, lineare in dB, così l’automazione non produce zipper noise.</li>
+  <li><strong>Finestra ridimensionabile</strong> (75&ndash;300&nbsp;%), con scalatura uniforme di tutti i controlli.</li>
+  <li>Nessuna latenza, nessuna coda. Mono e stereo, qualsiasi frequenza di campionamento e dimensione del buffer.</li>
+  <li>Tutte le impostazioni sono salvate e ripristinate con il progetto di Cubase.</li>
+</ul>
+<p>Mouse: trascinare per modificare, <strong>Maiusc + trascinamento</strong> per la regolazione fine, rotellina, <strong>doppio clic</strong> per tornare a 0&nbsp;dB.</p>
+
+<h2>Parametri</h2>
+<table>
+  <tr><th>Nome</th><th>Intervallo</th><th>Predefinito</th><th>Automatizzabile</th></tr>
+  <tr><td>Gain</td><td>&minus;48 &hellip; +48 dB (limitato da Range)</td><td>0,000 dB</td><td>sì</td></tr>
+  <tr><td>Phase Invert</td><td>off / on</td><td>off</td><td>sì</td></tr>
+  <tr><td>View</td><td>Knob (manopola), Fader</td><td>Knob</td><td>no</td></tr>
+  <tr><td>Range</td><td>&plusmn;1 &hellip; &plusmn;48 dB</td><td>&plusmn;24 dB</td><td>no</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px">Un parametro VST3 non può cambiare intervallo dopo il caricamento: le corsie di automazione mostrano quindi sempre &plusmn;48&nbsp;dB, mentre l’impostazione Range limita il controllo e l’elaborazione.</p>
+
+<h2>Tecnologia</h2>
+<ul>
+  <li>C++20, <a href="https://juce.com">JUCE</a>, CMake; formato VST3.</li>
+  <li>Build su GitHub Actions per Windows e macOS, validate con <a href="https://github.com/Tracktion/pluginval">pluginval</a> (livello di rigore 5).</li>
+</ul>
+
+<h2>Licenza</h2>
+<p>Copyright &copy; 2026 Amber Soundwaves. Distribuito con licenza <a href="https://github.com/amber-soundwaves/trim-vst/blob/main/LICENSE">GNU Affero General Public License v3.0</a>. JUCE è utilizzato con licenza AGPLv3.</p>
+
+<p class="btns" style="margin:40px 0 72px"><a class="btn primary" href="https://github.com/amber-soundwaves/trim-vst">Codice su GitHub</a><a class="btn" href="https://github.com/amber-soundwaves/trim-vst/blob/main/CHANGELOG.md">Changelog</a></p>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copiato';setTimeout(()=>b.textContent='Copia',1500)});
+}));
+</script>
+<footer><div class="wrap">
+  <span>&copy; 2026 Amber Soundwaves</span>
+  <span>VST è un marchio registrato di Steinberg Media Technologies GmbH. &middot; <a href="https://github.com/amber-soundwaves">github.com/amber-soundwaves</a></span>
+</div></footer>
+</body></html>
