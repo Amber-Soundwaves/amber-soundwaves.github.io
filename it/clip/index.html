@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip — Amber Soundwaves</title>
+<meta name="description" content="Clip: un clipper VST3 per il bus di mix o di master, progettato per distorcere il meno possibile.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://amber-soundwaves.github.io/clip/">
+<link rel="alternate" hreflang="it" href="https://amber-soundwaves.github.io/it/clip/">
+<link rel="alternate" hreflang="x-default" href="https://amber-soundwaves.github.io/clip/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../../assets/favicon.svg" alt="">Amber Soundwaves</a>
+  <nav><a href="../#plugins">Plug-in</a><a href="../#about">Chi siamo</a><a href="https://github.com/amber-soundwaves">GitHub</a><a class="lang" href="../../clip/" hreflang="en" lang="en" title="English">EN</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero plain" style="border-top:0;padding-bottom:24px">
+  <div class="eyebrow">Plug-in VST3 &middot; v0.1.0</div>
+  <h1>Clip</h1>
+  <p class="lead">Un clipper per il bus di mix o di master, per Cubase su Windows e macOS. Il requisito principale è distorcere il meno possibile a parità di riduzione dei picchi.</p>
+</section>
+
+<div class="prose">
+<div class="note">Clip è in sviluppo (v0.1.0). Ogni commit su <code>main</code> viene compilato automaticamente e l’ultima build è pubblicata in un’unica pre-release <strong>nightly</strong>, aggiornata a ogni commit.</div>
+
+<h2 id="download">Download</h2>
+<div class="dl">
+  <a href="https://github.com/amber-soundwaves/clip-vst/releases/download/nightly/Clip-Windows.zip"><strong>Windows</strong><small>nightly &middot; x64 &middot; Clip-Windows.zip</small></a>
+  <a href="https://github.com/amber-soundwaves/clip-vst/releases/download/nightly/Clip-macOS.zip"><strong>macOS</strong><small>nightly &middot; Apple Silicon + Intel &middot; Clip-macOS.zip</small></a>
+</div>
+
+<h2>Installazione rapida</h2>
+<p>Chiudere prima Cubase.</p>
+<p><strong>Windows</strong> (PowerShell; comparirà una richiesta UAC):</p>
+<div class="codeblock"><pre><code>irm https://raw.githubusercontent.com/amber-soundwaves/clip-vst/main/scripts/install-windows.ps1 | iex</code></pre><button class="copy">Copia</button></div>
+<p><strong>macOS</strong> (Terminale):</p>
+<div class="codeblock"><pre><code>curl -sSL https://raw.githubusercontent.com/amber-soundwaves/clip-vst/main/scripts/install-macos.sh | bash</code></pre><button class="copy">Copia</button></div>
+<p>Installazione manuale e risoluzione dei problemi: <a href="https://github.com/amber-soundwaves/clip-vst/blob/main/docs/installation.md">guida all’installazione</a> (in inglese).</p>
+
+<h2>Come limita la distorsione</h2>
+<table>
+  <tr><th>Fonte di distorsione</th><th>Come la gestisce Clip</th></tr>
+  <tr><td>Armoniche prodotte dal clipping</td><td>Knee morbido. Sotto <em>ceiling &minus; knee</em> il segnale non viene toccato (identico al bit); dentro il knee un tratto di tanh lo piega in modo continuo, senza spigoli.</td></tr>
+  <tr><td>Aliasing</td><td>Oversampling 1&times;&ndash;16&times; (predefinito 4&times;) con filtri FIR half-band a fase lineare.</td></tr>
+  <tr><td>Intermodulazione</td><td>Clipping opzionale su 3 bande: ogni banda è limitata separatamente, così un picco di basso non abbassa il livello di una voce o di un piatto.</td></tr>
+  <tr><td>Picchi inter-campione</td><td>Il clipping avviene alla frequenza sovracampionata, quindi il ceiling vale, in modo approssimato, come limite true-peak.</td></tr>
+  <tr><td>Componente continua e armoniche pari</td><td>La curva è simmetrica.</td></tr>
+</table>
+<p>Uno stadio di <strong>sicurezza</strong> limita al ceiling la somma delle bande, perché bande limitate separatamente possono comunque superarlo una volta sommate. Il monitor <strong>delta</strong> permette di ascoltare esattamente ciò che i clipper rimuovono.</p>
+
+<h2>Flusso del segnale</h2>
+<pre class="flow"><code>input ─► oversampling ─┬─► single band ───────────────────┬─► safety ─► down ─► output
+                       └─► LR4 split ─► clip L/M/H ─► sum ─┘   (ceiling)</code></pre>
+<p>I percorsi a banda singola e multibanda lavorano in parallelo e, al cambio di modalità, si sostituiscono con una dissolvenza incrociata di 20&nbsp;ms. Il crossover è un Linkwitz-Riley del 4° ordine: la somma delle bande è piatta in livello, con uno sfasamento di tipo all-pass intorno alle frequenze di crossover. In modalità a banda singola il segnale non limitato passa inalterato (a parte i filtri di oversampling).</p>
+
+<h2>Parametri</h2>
+<table>
+  <tr><th>Parametro</th><th>Intervallo</th><th>Predefinito</th></tr>
+  <tr><td>Input</td><td>&minus;24 &hellip; +24 dB</td><td>0 dB</td></tr>
+  <tr><td>Ceiling</td><td>&minus;24 &hellip; 0 dB</td><td>&minus;1,0 dB</td></tr>
+  <tr><td>Knee</td><td>0 &hellip; 12 dB (0 = clipping netto)</td><td>3 dB</td></tr>
+  <tr><td>Multiband</td><td>on / off</td><td>on</td></tr>
+  <tr><td>Crossover Low / Mid</td><td>40 &hellip; 500 Hz</td><td>120 Hz</td></tr>
+  <tr><td>Crossover Mid / High</td><td>1 &hellip; 12 kHz</td><td>5 kHz</td></tr>
+  <tr><td>Soglia Low, Mid, High</td><td>&minus;12 &hellip; +12 dB, rispetto al ceiling</td><td>&minus;2, 0, 0 dB</td></tr>
+  <tr><td>Oversampling</td><td>1&times;, 2&times;, 4&times;, 8&times;, 16&times; (non automatizzabile)</td><td>4&times;</td></tr>
+  <tr><td>Delta</td><td>on / off</td><td>off</td></tr>
+  <tr><td>Output</td><td>&minus;24 &hellip; +24 dB</td><td>0 dB</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px">Per impostazione predefinita la banda bassa interviene 2&nbsp;dB prima, per lasciare margine alle altre bande: con un picco a 60&nbsp;Hz a +1&nbsp;dBFS e un tono a 3&nbsp;kHz, le bande laterali di intermodulazione scendono da &minus;7&nbsp;dB a &minus;19&nbsp;dB.</p>
+
+<h2>Altri dettagli</h2>
+<ul>
+  <li><strong>Latenza</strong> comunicata all’host, quindi compensata da Cubase. Cresce con il fattore di oversampling.</li>
+  <li><strong>Misuratori</strong>: riduzione di guadagno di ogni banda (L, M, H) e dello stadio di sicurezza (S), con tenuta del picco.</li>
+  <li><strong>Bypass</strong> compensato in latenza, con dissolvenza incrociata di 20&nbsp;ms. Tutte le variazioni di guadagno sono smussate su 20&nbsp;ms; l’elaborazione è in doppia precisione.</li>
+  <li><strong>Finestra</strong> ridimensionabile dal 75 al 250&nbsp;%; doppio clic per riportare una manopola al valore iniziale, Maiusc + trascinamento per la regolazione fine.</li>
+</ul>
+
+<h2>Tecnologia</h2>
+<ul>
+  <li>C++20, <a href="https://juce.com">JUCE</a>, CMake; formato VST3.</li>
+  <li>Build su GitHub Actions per Windows e macOS, con test unitari del DSP e validazione con <a href="https://github.com/Tracktion/pluginval">pluginval</a>.</li>
+</ul>
+
+<h2>Licenza</h2>
+<p>Copyright &copy; 2026 Amber Soundwaves. Distribuito con licenza <a href="https://github.com/amber-soundwaves/clip-vst/blob/main/LICENSE">GNU Affero General Public License v3.0</a>. JUCE è utilizzato con licenza AGPLv3.</p>
+
+<p class="btns" style="margin:40px 0 72px"><a class="btn primary" href="https://github.com/amber-soundwaves/clip-vst">Codice su GitHub</a><a class="btn" href="https://github.com/amber-soundwaves/clip-vst/blob/main/CHANGELOG.md">Changelog</a></p>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copiato';setTimeout(()=>b.textContent='Copia',1500)});
+}));
+</script>
+<footer><div class="wrap">
+  <span>&copy; 2026 Amber Soundwaves</span>
+  <span>VST è un marchio registrato di Steinberg Media Technologies GmbH. &middot; <a href="https://github.com/amber-soundwaves">github.com/amber-soundwaves</a></span>
+</div></footer>
+</body></html>

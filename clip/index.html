@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip — Amber Soundwaves</title>
+<meta name="description" content="Clip: a VST3 clipper for the mix or master bus, designed to distort as little as possible.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://amber-soundwaves.github.io/clip/">
+<link rel="alternate" hreflang="it" href="https://amber-soundwaves.github.io/it/clip/">
+<link rel="alternate" hreflang="x-default" href="https://amber-soundwaves.github.io/clip/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/favicon.svg" alt="">Amber Soundwaves</a>
+  <nav><a href="../#plugins">Plug-ins</a><a href="../#about">About</a><a href="https://github.com/amber-soundwaves">GitHub</a><a class="lang" href="../it/clip/" hreflang="it" lang="it" title="Italiano">IT</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero plain" style="border-top:0;padding-bottom:24px">
+  <div class="eyebrow">VST3 plug-in &middot; v0.1.0</div>
+  <h1>Clip</h1>
+  <p class="lead">A clipper for the mix or master bus, for Cubase on Windows and macOS. Its main requirement is to distort as little as possible for a given amount of peak reduction.</p>
+</section>
+
+<div class="prose">
+<div class="note">Clip is in development (v0.1.0). Every commit on <code>main</code> is built automatically, and the latest build is published as a single rolling <strong>nightly</strong> pre-release.</div>
+
+<h2 id="download">Download</h2>
+<div class="dl">
+  <a href="https://github.com/amber-soundwaves/clip-vst/releases/download/nightly/Clip-Windows.zip"><strong>Windows</strong><small>nightly &middot; x64 &middot; Clip-Windows.zip</small></a>
+  <a href="https://github.com/amber-soundwaves/clip-vst/releases/download/nightly/Clip-macOS.zip"><strong>macOS</strong><small>nightly &middot; Apple Silicon + Intel &middot; Clip-macOS.zip</small></a>
+</div>
+
+<h2>Quick install</h2>
+<p>Close Cubase first.</p>
+<p><strong>Windows</strong> (PowerShell; a UAC prompt will appear):</p>
+<div class="codeblock"><pre><code>irm https://raw.githubusercontent.com/amber-soundwaves/clip-vst/main/scripts/install-windows.ps1 | iex</code></pre><button class="copy">Copy</button></div>
+<p><strong>macOS</strong> (Terminal):</p>
+<div class="codeblock"><pre><code>curl -sSL https://raw.githubusercontent.com/amber-soundwaves/clip-vst/main/scripts/install-macos.sh | bash</code></pre><button class="copy">Copy</button></div>
+<p>Manual installation and troubleshooting: <a href="https://github.com/amber-soundwaves/clip-vst/blob/main/docs/installation.md">installation guide</a>.</p>
+
+<h2>How it keeps distortion low</h2>
+<table>
+  <tr><th>Source of distortion</th><th>How Clip handles it</th></tr>
+  <tr><td>Harmonics from the clipping</td><td>Soft knee. Below <em>ceiling &minus; knee</em> the signal is untouched (bit exact); inside the knee a smooth tanh segment bends it, with no corner.</td></tr>
+  <tr><td>Aliasing</td><td>Oversampling 1&times;&ndash;16&times; (default 4&times;) with linear-phase FIR half-band filters.</td></tr>
+  <tr><td>Intermodulation</td><td>Optional 3-band clipping: each band is clipped on its own, so a bass peak does not lower the level of a voice or a cymbal.</td></tr>
+  <tr><td>Inter-sample peaks</td><td>Clipping happens at the oversampled rate, so the ceiling holds approximately as a true-peak ceiling.</td></tr>
+  <tr><td>DC and even harmonics</td><td>The curve is symmetric.</td></tr>
+</table>
+<p>A <strong>safety</strong> stage clips the sum of the bands at the ceiling, because bands clipped separately can still add up above it. A <strong>delta</strong> monitor lets you hear exactly what the clippers remove.</p>
+
+<h2>Signal flow</h2>
+<pre class="flow"><code>input ─► oversampling ─┬─► single band ───────────────────┬─► safety ─► down ─► output
+                       └─► LR4 split ─► clip L/M/H ─► sum ─┘   (ceiling)</code></pre>
+<p>The single-band and multiband paths run in parallel and are cross-faded (20&nbsp;ms) when the mode changes. The crossover is Linkwitz-Riley 4th order: the sum of the bands is flat in level, with an all-pass phase shift around the crossover frequencies. In single-band mode, unclipped signal passes unchanged (apart from the oversampling filters).</p>
+
+<h2>Parameters</h2>
+<table>
+  <tr><th>Parameter</th><th>Range</th><th>Default</th></tr>
+  <tr><td>Input</td><td>&minus;24 &hellip; +24 dB</td><td>0 dB</td></tr>
+  <tr><td>Ceiling</td><td>&minus;24 &hellip; 0 dB</td><td>&minus;1.0 dB</td></tr>
+  <tr><td>Knee</td><td>0 &hellip; 12 dB (0 = hard clip)</td><td>3 dB</td></tr>
+  <tr><td>Multiband</td><td>on / off</td><td>on</td></tr>
+  <tr><td>Low / Mid crossover</td><td>40 &hellip; 500 Hz</td><td>120 Hz</td></tr>
+  <tr><td>Mid / High crossover</td><td>1 &hellip; 12 kHz</td><td>5 kHz</td></tr>
+  <tr><td>Low, Mid, High threshold</td><td>&minus;12 &hellip; +12 dB, relative to the ceiling</td><td>&minus;2, 0, 0 dB</td></tr>
+  <tr><td>Oversampling</td><td>1&times;, 2&times;, 4&times;, 8&times;, 16&times; (not automatable)</td><td>4&times;</td></tr>
+  <tr><td>Delta</td><td>on / off</td><td>off</td></tr>
+  <tr><td>Output</td><td>&minus;24 &hellip; +24 dB</td><td>0 dB</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px">The low band clips 2&nbsp;dB earlier by default, to leave headroom for the other bands: with a 60&nbsp;Hz peak at +1&nbsp;dBFS and a 3&nbsp;kHz tone, the intermodulation sidebands drop from &minus;7&nbsp;dB to &minus;19&nbsp;dB.</p>
+
+<h2>Other details</h2>
+<ul>
+  <li><strong>Latency</strong> is reported to the host, so Cubase compensates it. It grows with the oversampling factor.</li>
+  <li><strong>Meters</strong>: gain reduction of each band (L, M, H) and of the safety stage (S), with peak hold.</li>
+  <li><strong>Bypass</strong> is latency-compensated, with a 20&nbsp;ms cross-fade. All gain changes are smoothed over 20&nbsp;ms; processing is in double precision.</li>
+  <li><strong>Window</strong> resizable from 75 to 250&nbsp;%; double click resets a knob, Shift + drag for fine adjustment.</li>
+</ul>
+
+<h2>Technology</h2>
+<ul>
+  <li>C++20, <a href="https://juce.com">JUCE</a>, CMake; VST3 format.</li>
+  <li>Builds on GitHub Actions for Windows and macOS, with DSP unit tests and validation with <a href="https://github.com/Tracktion/pluginval">pluginval</a>.</li>
+</ul>
+
+<h2>Licence</h2>
+<p>Copyright &copy; 2026 Amber Soundwaves. Released under the <a href="https://github.com/amber-soundwaves/clip-vst/blob/main/LICENSE">GNU Affero General Public License v3.0</a>. JUCE is used under the AGPLv3.</p>
+
+<p class="btns" style="margin:40px 0 72px"><a class="btn primary" href="https://github.com/amber-soundwaves/clip-vst">Source on GitHub</a><a class="btn" href="https://github.com/amber-soundwaves/clip-vst/blob/main/CHANGELOG.md">Changelog</a></p>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)});
+}));
+</script>
+<footer><div class="wrap">
+  <span>&copy; 2026 Amber Soundwaves</span>
+  <span>VST is a registered trademark of Steinberg Media Technologies GmbH. &middot; <a href="https://github.com/amber-soundwaves">github.com/amber-soundwaves</a></span>
+</div></footer>
+</body></html>
