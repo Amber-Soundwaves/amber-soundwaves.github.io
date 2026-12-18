@@ -98,12 +98,6 @@ footer a{color:var(--muted)}
 nav a.lang{font:600 12px/1 var(--mono);letter-spacing:.06em;border:1px solid var(--line);border-radius:6px;padding:5px 7px;color:var(--muted)}
 nav a.lang:hover{border-color:var(--amber);color:var(--text)}
 .card + .card{margin-top:24px}
-.plugin-ui .knobs{display:flex;justify-content:space-between;gap:6px;margin:14px 0 6px}
-.plugin-ui .knobs div{text-align:center;font-size:10px;color:var(--muted)}
-.plugin-ui .knobs svg{width:64px;height:64px;margin:0 auto 2px}
-.plugin-ui .knobs b{display:block;font-weight:400;color:var(--text);font-size:11px}
-.plugin-ui .meters{display:flex;justify-content:center;gap:14px;margin:14px 0 4px}
-.plugin-ui .meter{text-align:center;font-size:10px;color:var(--muted)}
-.plugin-ui .meter span{display:block;width:14px;height:64px;margin:0 auto 4px;background:#110e0a;border:1px solid #3a3227;border-radius:3px;position:relative;overflow:hidden}
-.plugin-ui .meter span i{position:absolute;left:0;right:0;top:0;background:linear-gradient(180deg,#f2a93b,#e07b1f)}
+.clip-ui{display:block;width:100%;max-width:420px;height:auto;margin-left:auto;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media (max-width:760px){.clip-ui{margin:0 auto}}
 .flow{white-space:pre;word-break:normal}
