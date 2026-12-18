@@ -18,19 +18,21 @@
 </div></header>
 <main class="wrap">
 <section class="hero plain" style="border-top:0;padding-bottom:24px">
-  <div class="eyebrow">Plug-in VST3 &middot; Pilota</div>
+  <div class="eyebrow">Plug-in VST3 &middot; v1.0.0</div>
   <h1>Trim</h1>
   <p class="lead">Un plug-in di guadagno per Cubase su Windows e macOS. Un solo controllo in dB con risoluzione di 0,001&nbsp;dB e un interruttore di inversione di polarità.</p>
 </section>
 
 <div class="prose">
-<div class="note">Trim è un progetto pilota. Ogni commit su <code>main</code> viene compilato automaticamente e l’ultima build è pubblicata in un’unica pre-release <strong>nightly</strong>, aggiornata a ogni commit.</div>
+<div class="note">Versione attuale: <strong>v1.0.0</strong> (18 dicembre 2026) &middot; <a href="https://github.com/amber-soundwaves/trim-vst/releases/tag/v1.0.0">note di rilascio</a> (in inglese).</div>
 
 <h2 id="download">Download</h2>
 <div class="dl">
-  <a href="https://github.com/amber-soundwaves/trim-vst/releases/download/nightly/Trim-Windows.zip"><strong>Windows</strong><small>x64 &middot; Trim-Windows.zip</small></a>
-  <a href="https://github.com/amber-soundwaves/trim-vst/releases/download/nightly/Trim-macOS.zip"><strong>macOS</strong><small>Apple Silicon + Intel &middot; Trim-macOS.zip</small></a>
+  <a href="https://github.com/amber-soundwaves/trim-vst/releases/latest/download/Trim-Windows.zip"><strong>Windows</strong><small>v1.0.0 &middot; x64 &middot; Trim-Windows.zip</small></a>
+  <a href="https://github.com/amber-soundwaves/trim-vst/releases/latest/download/Trim-macOS.zip"><strong>macOS</strong><small>v1.0.0 &middot; Apple Silicon + Intel &middot; Trim-macOS.zip</small></a>
 </div>
+<p>Tutte le versioni, le note di rilascio e i checksum SHA-256: <a href="https://github.com/amber-soundwaves/trim-vst/releases">release su GitHub</a>.
+Per i test, l’ultima build di sviluppo è disponibile come pre-release <a href="https://github.com/amber-soundwaves/trim-vst/releases/tag/nightly">nightly</a>, aggiornata a ogni commit.</p>
 
 <h2>Installazione rapida</h2>
 <p>Chiudere prima Cubase.</p>
@@ -38,7 +40,8 @@
 <div class="codeblock"><pre><code>irm https://raw.githubusercontent.com/amber-soundwaves/trim-vst/main/scripts/install-windows.ps1 | iex</code></pre><button class="copy">Copia</button></div>
 <p><strong>macOS</strong> (Terminal):</p>
 <div class="codeblock"><pre><code>curl -sSL https://raw.githubusercontent.com/amber-soundwaves/trim-vst/main/scripts/install-macos.sh | bash</code></pre><button class="copy">Copia</button></div>
-<p>Installazione manuale e risoluzione dei problemi: <a href="https://github.com/amber-soundwaves/trim-vst/blob/main/docs/installation.md">guida all’installazione</a> (in inglese). La finestra del plug-in mostra la versione e il commit della build, così si può verificare quale build ha caricato Cubase.</p>
+<p>I comandi installano l’ultima release stabile; per la build nightly aggiungere <code>-Nightly</code> (Windows) o <code>--nightly</code> (macOS), vedi la guida.
+Installazione manuale e risoluzione dei problemi: <a href="https://github.com/amber-soundwaves/trim-vst/blob/main/docs/installation.md">guida all’installazione</a> (in inglese). La finestra del plug-in mostra la versione e il commit della build, così si può verificare quale build ha caricato Cubase.</p>
 
 <h2>Funzionalità</h2>
 <ul>
@@ -48,6 +51,8 @@
   <li><strong>Inversione di polarità</strong> che commuta ogni canale al successivo passaggio per lo zero: nessun calo di volume, nessun click. Per la componente continua e le frequenze molto basse si usa, in alternativa, una rampa di 5&nbsp;ms.</li>
   <li><strong>Smoothing del guadagno</strong> su 20&nbsp;ms, lineare in dB, così l’automazione non produce zipper noise.</li>
   <li><strong>Finestra ridimensionabile</strong> (75&ndash;300&nbsp;%), con scalatura uniforme di tutti i controlli.</li>
+  <li><strong>Due skin</strong>, Classic e Amber, sia per la manopola sia per il fader.</li>
+  <li><strong>Elaborazione nativa in virgola mobile a 32 e 64 bit</strong>: guadagno calcolato in doppia precisione sulla griglia esatta di 0,001&nbsp;dB; a 0,000&nbsp;dB il segnale resta identico bit per bit.</li>
   <li>Nessuna latenza, nessuna coda. Mono e stereo, qualsiasi frequenza di campionamento e dimensione del buffer.</li>
   <li>Tutte le impostazioni sono salvate e ripristinate con il progetto di Cubase.</li>
 </ul>
@@ -60,6 +65,7 @@
   <tr><td>Phase Invert</td><td>off / on</td><td>off</td><td>sì</td></tr>
   <tr><td>View</td><td>Knob (manopola), Fader</td><td>Knob</td><td>no</td></tr>
   <tr><td>Range</td><td>&plusmn;1 &hellip; &plusmn;48 dB</td><td>&plusmn;24 dB</td><td>no</td></tr>
+  <tr><td>Skin</td><td>Classic, Amber</td><td>Classic</td><td>no</td></tr>
 </table>
 <p style="color:var(--muted);font-size:14px">Un parametro VST3 non può cambiare intervallo dopo il caricamento: le corsie di automazione mostrano quindi sempre &plusmn;48&nbsp;dB, mentre l’impostazione Range limita il controllo e l’elaborazione.</p>
 
@@ -72,7 +78,7 @@
 <h2>Licenza</h2>
 <p>Copyright &copy; 2026 Amber Soundwaves. Distribuito con licenza <a href="https://github.com/amber-soundwaves/trim-vst/blob/main/LICENSE">GNU Affero General Public License v3.0</a>. JUCE è utilizzato con licenza AGPLv3.</p>
 
-<p class="btns" style="margin:40px 0 72px"><a class="btn primary" href="https://github.com/amber-soundwaves/trim-vst">Codice su GitHub</a><a class="btn" href="https://github.com/amber-soundwaves/trim-vst/blob/main/CHANGELOG.md">Changelog</a></p>
+<p class="btns" style="margin:40px 0 72px"><a class="btn primary" href="https://github.com/amber-soundwaves/trim-vst">Codice su GitHub</a><a class="btn" href="https://github.com/amber-soundwaves/trim-vst/releases/tag/v1.0.0">Note di rilascio v1.0.0</a><a class="btn" href="https://github.com/amber-soundwaves/trim-vst/blob/main/CHANGELOG.md">Changelog</a></p>
 </div>
 </main>
 <script>
